@@ -162,8 +162,7 @@ export async function updateBug(
     })
     .where(eq(bugs.id, bugId));
 
-  // Replace attempts and tag/technology relations wholesale — simpler and
-  // safe at personal-diary scale than diffing individual rows.
+
   await db.delete(attempts).where(eq(attempts.bugId, bugId));
   if (data.attempts.length > 0) {
     await db.insert(attempts).values(

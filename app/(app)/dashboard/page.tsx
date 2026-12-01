@@ -9,9 +9,6 @@ export default async function DashboardPage() {
   const { stats, recentBugs, toughestBugs, technologyBreakdown } =
     await getDashboardData();
 
-  const avgLabel =
-    DIFFICULTY_LABELS[Math.round(stats.avgDifficulty)] ?? "—";
-
   return (
     <div className="px-6 py-8 md:px-10">
       <div className="mb-6 flex items-center justify-between">
