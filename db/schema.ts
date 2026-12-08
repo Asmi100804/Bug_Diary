@@ -35,14 +35,14 @@ export const bugs = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => ({
-    userIdx: index("bugs_user_id_idx").on(table.userId),
-    userBugNumberUnique: uniqueIndex("bugs_user_bug_number_unique").on(
+  (table) => [
+    index("bugs_user_id_idx").on(table.userId),
+    uniqueIndex("bugs_user_bug_number_unique").on(
       table.userId,
       table.bugNumber
     ),
-    createdAtIdx: index("bugs_created_at_idx").on(table.createdAt),
-  })
+    index("bugs_created_at_idx").on(table.createdAt),
+  ]
 );
 
 /**
@@ -63,9 +63,9 @@ export const attempts = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => ({
-    bugIdx: index("attempts_bug_id_idx").on(table.bugId),
-  })
+  (table) => [
+    index("attempts_bug_id_idx").on(table.bugId),
+  ]
 );
 
 /** Tags — free-form labels (e.g. "race-condition", "off-by-one"). */
@@ -80,12 +80,12 @@ export const tags = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => ({
-    userSlugUnique: uniqueIndex("tags_user_slug_unique").on(
+  (table) => [
+    uniqueIndex("tags_user_slug_unique").on(
       table.userId,
       table.slug
     ),
-  })
+  ]
 );
 
 /** Technologies — the stack involved (e.g. "Next.js", "Postgres"). */
@@ -100,12 +100,12 @@ export const technologies = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => ({
-    userSlugUnique: uniqueIndex("technologies_user_slug_unique").on(
+  (table) => [
+    uniqueIndex("technologies_user_slug_unique").on(
       table.userId,
       table.slug
     ),
-  })
+  ]
 );
 
 /** Bug <-> Tag join table. */
@@ -119,9 +119,9 @@ export const bugsToTags = pgTable(
       .notNull()
       .references(() => tags.id, { onDelete: "cascade" }),
   },
-  (table) => ({
-    pk: primaryKey({ columns: [table.bugId, table.tagId] }),
-  })
+  (table) => [
+    primaryKey({ columns: [table.bugId, table.tagId] }),
+  ] 
 );
 
 /** Bug <-> Technology join table. */
@@ -135,9 +135,9 @@ export const bugsToTechnologies = pgTable(
       .notNull()
       .references(() => technologies.id, { onDelete: "cascade" }),
   },
-  (table) => ({
-    pk: primaryKey({ columns: [table.bugId, table.technologyId] }),
-  })
+  (table) => [
+    primaryKey({ columns: [table.bugId, table.technologyId] }),
+  ]
 );
 
 // ---------- Relations ----------
